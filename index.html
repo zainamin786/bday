@@ -221,11 +221,67 @@
   }
 
   @media (max-width: 700px) {
-    .timeline::before { left: 20px; }
-    .memory { grid-template-columns: 40px 1fr; gap: 16px; }
-    .memory .dot { grid-column: 1; justify-self: center; }
+    section { padding: 60px 18px; }
+
+    /* Timeline: single column, dot on the left, text on the right */
+    .timeline { padding: 10px 0 10px 8px; }
+    .timeline::before { left: 18px; transform: none; }
+    .memory {
+      grid-template-columns: 36px 1fr;
+      grid-template-areas: "dot text";
+      gap: 14px;
+      margin: 28px 0;
+    }
+    .memory .dot {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: center;
+      align-self: start;
+      margin-top: 18px;
+    }
     .memory .text,
-    .memory .text-empty { grid-column: 2; text-align: left !important; }
+    .memory .text-empty {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: left !important;
+      padding: 16px 18px;
+      font-size: 1rem;
+      min-width: 0;            /* let long words wrap inside the grid cell */
+      overflow-wrap: anywhere;
+    }
+    .memory .text-empty { display: none; }   /* no empty filler on mobile */
+
+    /* Match the :nth-child specificity so the desktop grid-column
+       assignments don't bleed through onto small screens. */
+    .memory:nth-child(odd) .text,
+    .memory:nth-child(even) .text {
+      grid-column: 2;
+      text-align: left;
+    }
+
+    /* Don't hide memories before scroll-reveal — show them by default
+       so they look fine even if the IntersectionObserver never fires. */
+    .memory { opacity: 1; transform: none; }
+
+    /* Hero: a touch less top padding so the music button doesn't crowd the title */
+    .hero { padding-top: 80px; }
+    .music-btn { width: 44px; height: 44px; font-size: 18px; }
+
+    /* Letter card: tighter padding so it fits a phone width */
+    .letter { padding: 36px 22px; }
+    .letter::before { font-size: 4rem; top: -10px; left: 12px; }
+
+    /* Lightbox: leave a bit of room around the image */
+    .lightbox { padding: 18px; }
+    .lightbox .close { top: 12px; right: 14px; font-size: 2rem; }
+
+    /* Flip cards: keep them readable when stacked */
+    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .card-front { font-size: 1.6rem; }
+    .card-back  { font-size: 0.95rem; padding: 14px; }
+
+    /* Gallery: two columns on phones instead of one giant square */
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   }
 
   /* ---------- Gallery ---------- */
